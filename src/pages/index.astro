@@ -1,0 +1,35 @@
+---
+import WikiLayout from "../layouts/WikiLayout.astro";
+import { Content } from "../articles/en.md";
+
+const rawSnippet = `# Solar System (src/articles/en.md)
+
+![Inner and Outer Solar System orbital diagram](/media/solar-system-orbits.oim.png "lang=en")
+
+![James Webb Space Telescope halo orbit at Lagrange point L2](/media/jwst-lagrange-l2.oim.png "lang=en")`;
+---
+
+<WikiLayout
+  lang="en"
+  title="Solar System"
+  subtitle="Gravitationally bound system of the Sun and the objects that orbit it — illustrated with 2 signed .oim.png files rendered straight from Markdown."
+  description="Wikipedia-style multilingual astronomy article powered by Astro and @oim-media/remark-oim."
+  toc={[
+    { id: "orbital-architecture", label: "Orbital architecture" },
+    { id: "lagrange-l2", label: "Deep-space observation at L2" },
+    { id: "why-oim", label: "Why this page uses OIM" },
+  ]}
+  infoboxTitle="Solar System"
+  infoboxSubtitle="Planetary system · Orion Arm"
+  infoboxRows={[
+    { label: "Age", value: "4.568 billion years" },
+    { label: "Location", value: "Local Interstellar Cloud, Milky Way" },
+    { label: "Known planets", value: "8 (4 terrestrial, 4 giant)" },
+    { label: "Nearest star", value: "Proxima Centauri (4.25 ly)" },
+    { label: "JWST orbit", value: "Sun–Earth L2 (1.5M km)" },
+    { label: "OIM figures", value: "2 .oim.png files · 3 langs · Light/Dark" },
+  ]}
+  rawMarkdownSnippet={rawSnippet}
+>
+  <Content />
+</WikiLayout>

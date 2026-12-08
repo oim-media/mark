@@ -1,0 +1,35 @@
+---
+import WikiLayout from "../../layouts/WikiLayout.astro";
+import { Content } from "../../articles/fr.md";
+
+const rawSnippet = `# Système solaire (src/articles/fr.md)
+
+![Schéma orbital du Système solaire interne et externe](/media/solar-system-orbits.oim.png "lang=fr")
+
+![Orbite de halo du télescope James-Webb au point de Lagrange L2](/media/jwst-lagrange-l2.oim.png "lang=fr")`;
+---
+
+<WikiLayout
+  lang="fr"
+  title="Système solaire"
+  subtitle="Système planétaire lié gravitationnellement au Soleil — illustré par 2 fichiers .oim.png signés rendus directement depuis Markdown."
+  description="Article encyclopédique multilingue d'astronomie propulsé par Astro et @oim-media/remark-oim."
+  toc={[
+    { id: "orbital-architecture", label: "Architecture orbitale" },
+    { id: "lagrange-l2", label: "Observation au point L2" },
+    { id: "why-oim", label: "Pourquoi OIM" },
+  ]}
+  infoboxTitle="Système solaire"
+  infoboxSubtitle="Système planétaire · Bras d'Orion"
+  infoboxRows={[
+    { label: "Âge", value: "4,568 milliards d'années" },
+    { label: "Localisation", value: "Nuage interstellaire local, Voie lactée" },
+    { label: "Planètes", value: "8 (4 telluriques, 4 géantes)" },
+    { label: "Étoile la plus proche", value: "Proxima du Centaure (4,25 al)" },
+    { label: "Orbite du JWST", value: "Soleil–Terre L2 (1,5M km)" },
+    { label: "Figures OIM", value: "2 fichiers .oim.png · 3 langues · Clair/Sombre" },
+  ]}
+  rawMarkdownSnippet={rawSnippet}
+>
+  <Content />
+</WikiLayout>

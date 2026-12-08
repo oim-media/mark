@@ -1,0 +1,582 @@
+---
+export interface InfoboxRow {
+  label: string;
+  value: string;
+}
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface Props {
+  lang: "en" | "es" | "fr";
+  title: string;
+  subtitle: string;
+  description: string;
+  toc: TocItem[];
+  infoboxTitle: string;
+  infoboxSubtitle: string;
+  infoboxRows: InfoboxRow[];
+  rawMarkdownSnippet: string;
+}
+
+const {
+  lang,
+  title,
+  subtitle,
+  description,
+  toc,
+  infoboxTitle,
+  infoboxSubtitle,
+  infoboxRows,
+  rawMarkdownSnippet,
+} = Astro.props;
+
+const ui = {
+  en: {
+    siteSub: "Markdown Encyclopedia",
+    contents: "Contents",
+    viewSource: "Markdown source",
+    hideSource: "Hide source",
+    themeLight: "Light",
+    themeDark: "Dark",
+    sourceNote: "These figures are plain Markdown images compiled by @oim-media/remark-oim into <oim-player> with automatic <img> fallback.",
+    footerLeft: "Powered by Astro + @oim-media/remark-oim — 2 signed .oim.png files serve all 3 languages and both themes.",
+    backOim: "oim.media ↗",
+    npmPkg: "npm ↗",
+  },
+  es: {
+    siteSub: "Enciclopedia en Markdown",
+    contents: "Contenido",
+    viewSource: "Ver Markdown",
+    hideSource: "Ocultar fuente",
+    themeLight: "Claro",
+    themeDark: "Oscuro",
+    sourceNote: "Estas figuras son imágenes Markdown estándar compiladas por @oim-media/remark-oim a <oim-player> con respaldo automático a <img>.",
+    footerLeft: "Hecho con Astro + @oim-media/remark-oim — 2 archivos .oim.png firmados cubren los 3 idiomas y ambos temas.",
+    backOim: "oim.media ↗",
+    npmPkg: "npm ↗",
+  },
+  fr: {
+    siteSub: "Encyclopédie Markdown",
+    contents: "Sommaire",
+    viewSource: "Source Markdown",
+    hideSource: "Masquer la source",
+    themeLight: "Clair",
+    themeDark: "Sombre",
+    sourceNote: "Ces figures sont de simples images Markdown compilées par @oim-media/remark-oim en <oim-player> avec repli <img> automatique.",
+    footerLeft: "Propulsé par Astro + @oim-media/remark-oim — 2 fichiers .oim.png signés couvrent les 3 langues et les deux thèmes.",
+    backOim: "oim.media ↗",
+    npmPkg: "npm ↗",
+  },
+}[lang];
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — OIM Mark</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="https://cdn.oim.media/player/v1/oim-player.js"></script>
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("mark-theme");
+        const pref = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", pref);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href={lang === "en" ? "/" : `/${lang}/`}>
+          <span class="brand-mark">M</span>
+          <span>
+            <strong>OIM Mark</strong>
+            <small>{ui.siteSub}</small>
+          </span>
+        </a>
+
+        <div class="topbar-controls">
+          <nav class="lang-switch" aria-label="Language">
+            <a href="/" class={lang === "en" ? "active" : ""}>EN</a>
+            <a href="/es/" class={lang === "es" ? "active" : ""}>ES</a>
+            <a href="/fr/" class={lang === "fr" ? "active" : ""}>FR</a>
+          </nav>
+
+          <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle theme">
+            <span id="theme-label">{ui.themeDark}</span>
+          </button>
+
+          <button type="button" id="source-toggle" class="ctrl-btn">
+            {ui.viewSource}
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="source-drawer" class="source-drawer" hidden>
+      <div class="source-inner">
+        <p class="source-note">{ui.sourceNote}</p>
+        <pre><code>{rawMarkdownSnippet}</code></pre>
+      </div>
+    </section>
+
+    <div class="shell">
+      <aside class="toc" aria-label={ui.contents}>
+        <div class="toc-title">{ui.contents}</div>
+        <ul>
+          {toc.map((item) => (
+            <li><a href={`#${item.id}`}>{item.label}</a></li>
+          ))}
+        </ul>
+      </aside>
+
+      <main class="article">
+        <header class="article-header">
+          <p class="article-kicker">OIM MARK · ASTRONOMY · @oim-media/remark-oim</p>
+          <h1>{title}</h1>
+          <p class="article-subtitle">{subtitle}</p>
+        </header>
+
+        <div class="prose">
+          <slot />
+        </div>
+      </main>
+
+      <aside class="infobox" aria-label={infoboxTitle}>
+        <div class="infobox-head">
+          <h2>{infoboxTitle}</h2>
+          <p>{infoboxSubtitle}</p>
+        </div>
+        <dl class="infobox-dl">
+          {infoboxRows.map((row) => (
+            <div class="infobox-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>{ui.footerLeft}</span>
+        <div class="footer-links">
+          <a href="https://www.npmjs.com/package/@oim-media/remark-oim" target="_blank" rel="noopener">{ui.npmPkg}</a>
+          <a href="https://oim.media" target="_blank" rel="noopener">{ui.backOim}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ uiLight: ui.themeLight, uiDark: ui.themeDark, uiView: ui.viewSource, uiHide: ui.hideSource }}>
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const sourceBtn = document.getElementById("source-toggle");
+      const sourceDrawer = document.getElementById("source-drawer");
+
+      function syncPlayers(theme) {
+        document.querySelectorAll("oim-player").forEach((el) => {
+          el.setAttribute("palette", theme);
+        });
+        if (themeLabel) {
+          themeLabel.textContent = theme === "dark" ? uiLight : uiDark;
+        }
+      }
+
+      const initial = root.getAttribute("data-theme") || "light";
+      syncPlayers(initial);
+
+      themeBtn?.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("mark-theme", next);
+        syncPlayers(next);
+      });
+
+      sourceBtn?.addEventListener("click", () => {
+        if (!sourceDrawer) return;
+        const willShow = sourceDrawer.hasAttribute("hidden");
+        if (willShow) {
+          sourceDrawer.removeAttribute("hidden");
+          sourceBtn.textContent = uiHide;
+        } else {
+          sourceDrawer.setAttribute("hidden", "");
+          sourceBtn.textContent = uiView;
+        }
+      });
+    </script>
+
+    <style is:global>
+      :root,
+      :root[data-theme="light"] {
+        --bg: #fbf9f5;
+        --bg-panel: #f2eee6;
+        --border: #dfdad0;
+        --text: #16181d;
+        --text-muted: #575e6b;
+        --accent: #b45309;
+        --code-bg: #181a1f;
+        --code-text: #f3f4f6;
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #0b0e14;
+        --bg-panel: #131823;
+        --border: #242d3e;
+        --text: #f3f4f6;
+        --text-muted: #9aa3b2;
+        --accent: #f59e0b;
+        --code-bg: #07090d;
+        --code-text: #e5e7eb;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .brand strong {
+        display: block;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 17px;
+        line-height: 1.1;
+      }
+
+      .brand small {
+        display: block;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .topbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px;
+        background: var(--bg-panel);
+      }
+
+      .lang-switch a {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text-muted);
+      }
+
+      .lang-switch a.active {
+        background: var(--text);
+        color: var(--bg);
+      }
+
+      .ctrl-btn {
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .ctrl-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .source-drawer {
+        background: var(--bg-panel);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .source-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 18px 24px;
+      }
+
+      .source-note {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .source-inner pre {
+        margin: 0;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: var(--code-bg);
+        color: var(--code-text);
+        overflow-x: auto;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .shell {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 36px 24px 64px;
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr) 290px;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 84px;
+        font-size: 13px;
+      }
+
+      .toc-title {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+
+      .toc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border-left: 1px solid var(--border);
+      }
+
+      .toc li a {
+        display: block;
+        padding: 6px 0 6px 14px;
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+
+      .toc li a:hover {
+        color: var(--accent);
+      }
+
+      .article {
+        max-width: 740px;
+      }
+
+      .article-kicker {
+        margin: 0 0 8px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+
+      .article h1 {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(34px, 4.2vw, 46px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .article-subtitle {
+        margin: 12px 0 28px;
+        font-size: 17px;
+        color: var(--text-muted);
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .prose h2 {
+        margin: 36px 0 12px;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 26px;
+        line-height: 1.2;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .prose p {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+
+      .prose .mark-oim-figure {
+        margin: 24px 0;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        aspect-ratio: 3 / 2;
+      }
+
+      .prose blockquote {
+        margin: 20px 0;
+        padding: 12px 18px;
+        border-left: 3px solid var(--accent);
+        background: var(--bg-panel);
+        border-radius: 0 10px 10px 0;
+        color: var(--text-muted);
+      }
+
+      .infobox {
+        position: sticky;
+        top: 84px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--bg-panel);
+        overflow: hidden;
+      }
+
+      .infobox-head {
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .infobox-head h2 {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 20px;
+      }
+
+      .infobox-head p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .infobox-dl {
+        margin: 0;
+        padding: 8px 18px 14px;
+      }
+
+      .infobox-row {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .infobox-row:last-child {
+        border-bottom: none;
+      }
+
+      .infobox-row dt {
+        font-size: 11px;
+        font-family: "Space Mono", monospace;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .infobox-row dd {
+        margin: 2px 0 0;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 20px 24px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      .footer-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      @media (max-width: 1080px) {
+        .shell {
+          grid-template-columns: minmax(0, 1fr) 280px;
+        }
+        .toc { display: none; }
+      }
+
+      @media (max-width: 820px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        .infobox {
+          position: static;
+          order: -1;
+        }
+      }
+    </style>
+  </body>
+</html>

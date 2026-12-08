@@ -1,0 +1,35 @@
+---
+import WikiLayout from "../../layouts/WikiLayout.astro";
+import { Content } from "../../articles/es.md";
+
+const rawSnippet = `# Sistema Solar (src/articles/es.md)
+
+![Diagrama orbital del Sistema Solar interior y exterior](/media/solar-system-orbits.oim.png "lang=es")
+
+![Órbita de halo del telescopio James Webb en el punto de Lagrange L2](/media/jwst-lagrange-l2.oim.png "lang=es")`;
+---
+
+<WikiLayout
+  lang="es"
+  title="Sistema Solar"
+  subtitle="Sistema planetario ligado gravitacionalmente al Sol — ilustrado con 2 archivos .oim.png firmados renderizados directamente desde Markdown."
+  description="Artículo enciclopédico multilingüe de astronomía impulsado por Astro y @oim-media/remark-oim."
+  toc={[
+    { id: "orbital-architecture", label: "Arquitectura orbital" },
+    { id: "lagrange-l2", label: "Observación en Lagrange L2" },
+    { id: "why-oim", label: "Por qué esta página usa OIM" },
+  ]}
+  infoboxTitle="Sistema Solar"
+  infoboxSubtitle="Sistema planetario · Brazo de Orión"
+  infoboxRows={[
+    { label: "Edad", value: "4.568 millones de años" },
+    { label: "Ubicación", value: "Nube Interestelar Local, Vía Láctea" },
+    { label: "Planetas", value: "8 (4 rocosos, 4 gigantes)" },
+    { label: "Estrella más cercana", value: "Próxima Centauri (4,25 al)" },
+    { label: "Órbita del JWST", value: "Sol–Tierra L2 (1,5M km)" },
+    { label: "Figuras OIM", value: "2 archivos .oim.png · 3 idiomas · Claro/Oscuro" },
+  ]}
+  rawMarkdownSnippet={rawSnippet}
+>
+  <Content />
+</WikiLayout>

@@ -1,0 +1,17 @@
+{
+  "name": "oim-mark",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Wikipedia-style multilingual encyclopedia & editorial showcase powered by Astro, Markdown, and @oim-media/remark-oim.",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@oim-media/remark-oim": "^1.0.0",
+    "astro": "^5.7.0"
+  }
+}
