@@ -1,0 +1,14 @@
+{
+  "name": "oim-mark",
+  "compatibility_date": "2026-11-23",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "mark.oim.media",
+      "custom_domain": true
+    }
+  ]
+}
