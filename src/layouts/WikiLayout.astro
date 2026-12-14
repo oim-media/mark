@@ -92,6 +92,21 @@ const ui = {
     </script>
     <title>{title} — OIM Mark</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={lang === "en" ? "https://mark.oim.media/" : `https://mark.oim.media/${lang}/`} />
+    <link rel="alternate" hreflang="en" href="https://mark.oim.media/" />
+    <link rel="alternate" hreflang="es" href="https://mark.oim.media/es/" />
+    <link rel="alternate" hreflang="fr" href="https://mark.oim.media/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://mark.oim.media/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OIM Mark" />
+    <meta property="og:title" content={`${title} — OIM Mark`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={lang === "en" ? "https://mark.oim.media/" : `https://mark.oim.media/${lang}/`} />
+    <meta property="og:image" content="https://mark.oim.media/media/solar-system-orbits.oim.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} — OIM Mark`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://mark.oim.media/media/solar-system-orbits.oim.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
