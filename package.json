@@ -11,7 +11,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@oim-media/remark-oim": "^1.0.0",
+    "@oim-media/remark-oim": "^1.0.1",
     "astro": "^5.7.0"
   }
 }
