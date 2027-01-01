@@ -1,6 +1,6 @@
 ---
 import WikiLayout from "../../layouts/WikiLayout.astro";
-import { Content } from "../../articles/es.md";
+import { Content, getHeadings } from "../../articles/es.md";
 
 const rawSnippet = `# Sistema Solar (src/articles/es.md)
 
@@ -12,22 +12,18 @@ const rawSnippet = `# Sistema Solar (src/articles/es.md)
 <WikiLayout
   lang="es"
   title="Sistema Solar"
-  subtitle="Sistema planetario ligado gravitacionalmente al Sol — ilustrado con 2 archivos .oim.png firmados renderizados directamente desde Markdown."
+  subtitle="Sistema planetario ligado gravitacionalmente al Sol, ilustrado con 2 archivos .oim.png firmados renderizados directamente desde Markdown."
   description="Artículo enciclopédico multilingüe de astronomía impulsado por Astro y @oim-media/remark-oim."
-  toc={[
-    { id: "orbital-architecture", label: "Arquitectura orbital" },
-    { id: "lagrange-l2", label: "Observación en Lagrange L2" },
-    { id: "why-oim", label: "Por qué esta página usa OIM" },
-  ]}
+  headings={getHeadings()}
   infoboxTitle="Sistema Solar"
-  infoboxSubtitle="Sistema planetario · Brazo de Orión"
+  infoboxSubtitle="Sistema planetario, Brazo de Orión"
   infoboxRows={[
     { label: "Edad", value: "4.568 millones de años" },
     { label: "Ubicación", value: "Nube Interestelar Local, Vía Láctea" },
     { label: "Planetas", value: "8 (4 rocosos, 4 gigantes)" },
     { label: "Estrella más cercana", value: "Próxima Centauri (4,25 al)" },
     { label: "Órbita del JWST", value: "Sol–Tierra L2 (1,5M km)" },
-    { label: "Figuras OIM", value: "2 archivos .oim.png · 3 idiomas · Claro/Oscuro" },
+    { label: "Figuras OIM", value: "2 archivos .oim.png, 3 idiomas, Claro/Oscuro" },
   ]}
   rawMarkdownSnippet={rawSnippet}
 >

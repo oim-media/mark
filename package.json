@@ -11,6 +11,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.1",
     "@oim-media/remark-oim": "^1.0.1",
     "astro": "^5.7.0"
   }
